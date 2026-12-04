@@ -1,0 +1,6 @@
+{
+  "name": "Lokeixon Restaurante & Bar",
+  "description": "Luxury 3D dining experience, interactive digital menu, video storytelling, and table reservations for Lokeixon Restaurante & Bar in Maputo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

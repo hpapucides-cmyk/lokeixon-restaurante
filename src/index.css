@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Oswald", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #0B0D11;
+    color: #F8FAFC;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Subtle 3D perspective card depth on hover using real photography & video */
+.card-3d-tilt {
+  transform: perspective(1100px) rotateX(0deg) rotateY(0deg);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-3d-tilt:hover {
+  transform: perspective(1100px) rotateX(2deg) rotateY(-2.5deg) translateY(-4px);
+}
+
+/* Mouse-tracking warm saffron spotlight reveal effect */
+.hover-reveal-surface {
+  position: relative;
+}
+
+.hover-reveal-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(245, 184, 46, 0.14),
+    rgba(220, 38, 38, 0.05) 42%,
+    transparent 72%
+  );
+  z-index: 1;
+}
+
+.hover-reveal-surface:hover::before {
+  opacity: 1;
+}
+
+/* Smooth horizontal light sweep reveal on menu dish rows */
+.menu-row-reveal {
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.menu-row-reveal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(245, 184, 46, 0.09) 0%,
+    rgba(245, 184, 46, 0.03) 55%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.menu-row-reveal:hover::after {
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-3d-tilt:hover,
+  .menu-row-reveal:hover {
+    transform: none;
+  }
+  .menu-row-reveal::after {
+    transition: none;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0D11;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #232834;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #F5B82E;
+}

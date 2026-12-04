@@ -1,0 +1,190 @@
+{
+  "entities": {
+    "RestaurantSettings": {
+      "title": "RestaurantSettings",
+      "description": "Public configuration, branding, contact details, hours, and hero banners for Lokeixon Restaurante & Bar.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "tagline": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 1200 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 40 },
+        "whatsapp": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 120 },
+        "address": { "type": "string", "minLength": 4, "maxLength": 200 },
+        "addressNote": { "type": "string", "maxLength": 200 },
+        "city": { "type": "string", "maxLength": 100 },
+        "mapLat": { "type": "number" },
+        "mapLng": { "type": "number" },
+        "openingHours": { "type": "string", "maxLength": 400 },
+        "heroHeadline": { "type": "string", "maxLength": 140 },
+        "heroSubheadline": { "type": "string", "maxLength": 300 },
+        "heroVideoUrl": { "type": "string", "maxLength": 600 },
+        "promoBannerText": { "type": "string", "maxLength": 200 },
+        "promoBannerActive": { "type": "boolean" },
+        "instagramHandle": { "type": "string", "maxLength": 120 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "facebookUrl": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone", "whatsapp", "address", "openingHours"]
+    },
+    "MenuCategory": {
+      "title": "MenuCategory",
+      "description": "A digital menu category such as Entradas, Segunda-Feira through Sexta-Feira, or Sobremesas da Semana.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-z0-9-]+$" },
+        "dayLabel": { "type": "string", "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 300 },
+        "sortOrder": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "sortOrder", "active"]
+    },
+    "MenuProduct": {
+      "title": "MenuProduct",
+      "description": "A dish or beverage on the Lokeixon menu with pricing in MT, ingredients, media, and speciality flags.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "dayLabel": { "type": "string", "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 800 },
+        "ingredients": { "type": "array" },
+        "price": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 10 },
+        "imageUrl": { "type": "string", "maxLength": 650000 },
+        "videoUrl": { "type": "string", "maxLength": 600 },
+        "modelType": { "type": "string", "enum": ["steak_plate", "grilled_fish", "creamy_pasta", "grilled_shrimp", "feijoada_pot", "grilled_squid", "caldo_verde_bowl", "pudim_dessert", "sorvete_cup", "braised_gizzards", "draft_beer"] },
+        "isSpeciality": { "type": "boolean" },
+        "isPopular": { "type": "boolean" },
+        "isNew": { "type": "boolean" },
+        "isRecommended": { "type": "boolean" },
+        "isPromo": { "type": "boolean" },
+        "promoLabel": { "type": "string", "maxLength": 80 },
+        "promoPrice": { "type": "number" },
+        "available": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "categoryId", "categoryName", "price", "currency", "available", "sortOrder"]
+    },
+    "MediaItem": {
+      "title": "MediaItem",
+      "description": "Restaurant gallery image or video asset.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "caption": { "type": "string", "maxLength": 300 },
+        "type": { "type": "string", "enum": ["image", "video"] },
+        "category": { "type": "string", "enum": ["atmosphere", "preparation", "chef", "dishes", "events"] },
+        "url": { "type": "string", "minLength": 1, "maxLength": 650000 },
+        "thumbnailUrl": { "type": "string", "maxLength": 650000 },
+        "featured": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "type", "category", "url", "featured"]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Customer testimonial displayed on the homepage.",
+      "type": "object",
+      "properties": {
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "authorRole": { "type": "string", "maxLength": 80 },
+        "rating": { "type": "number" },
+        "quote": { "type": "string", "minLength": 10, "maxLength": 500 },
+        "dishTag": { "type": "string", "maxLength": 80 },
+        "featured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorName", "rating", "quote", "featured"]
+    },
+    "Reservation": {
+      "title": "Reservation",
+      "description": "Guest table reservation request with PII strictly restricted to administrators.",
+      "type": "object",
+      "properties": {
+        "guestName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "guestPhone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "guestEmail": { "type": "string", "maxLength": 120 },
+        "date": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "time": { "type": "string", "minLength": 4, "maxLength": 10 },
+        "guests": { "type": "number" },
+        "seatingPreference": { "type": "string", "maxLength": 60 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["guestName", "guestPhone", "date", "time", "guests", "status", "createdAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Customer inquiry submitted through the Contact page, readable only by administrators.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "email": { "type": "string", "minLength": 4, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["unread", "replied", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "subject", "message", "status", "createdAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized restaurant administrator record keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 120 },
+        "displayName": { "type": "string", "maxLength": 80 },
+        "role": { "type": "string", "enum": ["owner", "manager"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/settings/{docId}": {
+      "schema": { "$ref": "#/entities/RestaurantSettings" },
+      "description": "Global restaurant configuration document ('main')."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/MenuCategory" },
+      "description": "Menu categories ordered by day/course."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/MenuProduct" },
+      "description": "Menu dishes and beverages with prices, ingredients, and media."
+    },
+    "/media/{mediaId}": {
+      "schema": { "$ref": "#/entities/MediaItem" },
+      "description": "Gallery images and videos."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/Testimonial" },
+      "description": "Curated customer reviews."
+    },
+    "/reservations/{reservationId}": {
+      "schema": { "$ref": "#/entities/Reservation" },
+      "description": "Table reservation submissions (PII protected; admin-only reads)."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Contact form messages (PII protected; admin-only reads)."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Role-based access control records for restaurant administrators."
+    }
+  }
+}
